@@ -34,7 +34,7 @@ import { getAuth, signInAnonymously } from '@react-native-firebase/auth';
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 signInAnonymously(getAuth())
-  .then(() => console.log('Вошли анонимно!'))
+  .then(() => console.log('You are sign in!'))
   .catch(console.error);
 
 function App() {

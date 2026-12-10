@@ -1,3 +1,5 @@
+import { ImageSource } from '../utils/styles';
+
 export const appVersionData = 'BloomMarket v2.4.0 (Build 892)';
 
 export const placeholders = {
@@ -196,7 +198,7 @@ export type ListingItem = {
   views: string;
   favorites: number;
   isEnabled: boolean;
-  image: ReturnType<typeof require>;
+  image: ImageSource;
 };
 
 export const userRoleLabelPrefix = "  I'm a ";
@@ -251,6 +253,7 @@ export const detailsLabels = {
   verifiedReviews: 'Verified Reviews',
   addToCart: 'Add to Cart',
   buyNow: 'Buy Now',
+  notFound: 'This bouquet is no longer available.',
 };
 
 export type BouquetReview = {
@@ -274,7 +277,7 @@ export type BouquetDetails = {
   waitTime: string;
   occasion: string;
   description: string;
-  images: ReturnType<typeof require>[];
+  images: ImageSource[];
   florist: {
     name: string;
     rating: number;
@@ -282,48 +285,6 @@ export type BouquetDetails = {
     tags: { label: string; tone: 'primary' | 'accent' }[];
   };
   reviews: BouquetReview[];
-};
-
-export const bouquetDetailsDemo: BouquetDetails = {
-  id: 'midnight-blush-premium-roses',
-  title: 'Midnight Blush Premium Roses',
-  category: 'Premium Roses',
-  unitPrice: 85,
-  rating: 4.8,
-  reviewsCount: '(245 reviews)',
-  freshness: 'Freshness: 7 Days',
-  delivery: 'Free Delivery',
-  location: '2.4 miles away',
-  waitTime: '45 - 60 mins',
-  occasion: 'Romance, Birthday',
-  description:
-    "An exquisite arrangement of 24 deep velvet red roses intertwined with delicate white baby's breath and fresh eucalyptus leaves. Hand-tied with a satin ribbon and delivered in a signature eco-friendly box. Perfect for expressing deep emotions.",
-  images: [require('../../assets/roses.jpeg'), require('../../assets/smth.jpeg'), require('../../assets/piones.jpeg')],
-  florist: {
-    name: "Grace's Floral Studio",
-    rating: 4.9,
-    reviewsCount: '(1.2k reviews)',
-    tags: [
-      { label: 'Top Rated', tone: 'primary' },
-      { label: 'Fast Shipping', tone: 'accent' },
-    ],
-  },
-  reviews: [
-    {
-      id: '1',
-      author: 'Elena Rodriguez',
-      postedAgo: '2 days ago',
-      rating: 5,
-      text: 'The flowers were even more beautiful in person! They lasted for over a week. Excellent delivery service.',
-    },
-    {
-      id: '2',
-      author: 'Marcus Chen',
-      postedAgo: '1 week ago',
-      rating: 4,
-      text: 'Beautiful arrangement. The scent is amazing. Delivery was slightly late but the quality made up for it.',
-    },
-  ],
 };
 
 export const cartLabels = {
@@ -350,7 +311,7 @@ export type CartItem = {
   category: string;
   unitPrice: number;
   quantity: number;
-  image: ReturnType<typeof require>;
+  image: ImageSource;
 };
 
 export const searchLabels = {

@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { ListingItem } from '../../constants/mainInfo';
-import { listingsDemoData } from '../../pages/ListingsScreen';
+import { useFlowerListings } from '../../hooks/useFlowerListings';
 import { ListingCard } from './ListingCard';
 
 const HORIZONTAL_PADDING = 16;
@@ -12,13 +12,15 @@ type ListingsGridProps = {
   listings?: ListingItem[];
 };
 
-export function ListingsGrid({ listings = listingsDemoData }: ListingsGridProps) {
+export function ListingsGrid({ listings }: ListingsGridProps) {
   const { width } = useWindowDimensions();
   const cardSize = (width - HORIZONTAL_PADDING * 2 - COLUMN_GAP * (COLUMNS - 1)) / COLUMNS;
+  const { listings: fetchedListings } = useFlowerListings(listings === undefined);
+  const data = listings ?? fetchedListings;
 
   return (
     <View style={styles.grid}>
-      {listings.map(listing => (
+      {data.map(listing => (
         <ListingCard key={listing.id} listing={listing} style={{ width: cardSize }} imageStyle={{ width: cardSize, height: cardSize }} />
       ))}
     </View>

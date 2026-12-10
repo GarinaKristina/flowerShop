@@ -1,0 +1,64 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+
+    "customers": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+
+    "sellers": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+
+    "flowerItems": {
+      ".read": "auth != null",
+      ".indexOn": ["sellerId"],
+      "$itemId": {
+        ".write": "auth != null && (data.exists() ? data.child('sellerId').val() === auth.uid : newData.child('sellerId').val() === auth.uid)"
+      }
+    },
+
+    "flowerItemStats": {
+      ".read": "auth != null"
+    },
+
+    "reviews": {
+      "$itemId": {
+        ".read": "auth != null",
+        "$reviewId": {
+          ".write": "auth != null && !data.exists() && newData.child('authorId').val() === auth.uid"
+        }
+      }
+    },
+
+    "orders": {
+      ".indexOn": ["customerId", "sellerId"],
+      ".read": "auth != null && ((query.orderByChild === 'customerId' && query.equalTo === auth.uid) || (query.orderByChild === 'sellerId' && query.equalTo === auth.uid))",
+      "$orderId": {
+        ".read": "auth != null && (data.child('customerId').val() === auth.uid || data.child('sellerId').val() === auth.uid)",
+        ".write": "auth != null && (newData.child('customerId').val() === auth.uid || newData.child('sellerId').val() === auth.uid)"
+      }
+    },
+
+    "favorites": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    }
+  }
+}

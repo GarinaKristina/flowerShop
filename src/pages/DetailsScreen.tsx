@@ -1,13 +1,14 @@
-import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { ShoppingBag } from 'lucide-react-native';
 import { PRIMARY_ICON_COLOR } from '../constants/colors';
-import { BouquetDetails, bouquetDetailsDemo, detailsLabels } from '../constants/mainInfo';
+import { BouquetDetails, detailsLabels } from '../constants/mainInfo';
 import { pages } from '../constants/navigation';
 import { useAppNavigation } from '../hooks/useAppNavigation';
 import { useCart } from '../context/CartContext';
 import { useAppNavRoute } from '../hooks/useAppNavRoute';
-import { listingsDemoData } from './ListingsScreen';
+import { getFlowerItem, getFlowerItemStats, getSeller, listReviews } from '../firebase/database';
+import { toBouquetDetails } from '../utils/bouquetDetails';
 import { ActionButton } from '../components/common/ActionButton';
 import { ImageCarousel } from '../components/details/ImageCarousel';
 import { BouquetSummary } from '../components/details/BouquetSummary';
@@ -15,25 +16,71 @@ import { DeliveryInfo } from '../components/details/DeliveryInfo';
 import { FloristCard } from '../components/details/FloristCard';
 import { VerifiedReviews } from '../components/details/VerifiedReviews';
 
-const getBouquet = (listingId?: string): BouquetDetails => {
-  const listing = listingsDemoData.find(item => item.id === listingId);
-  if (!listing) {
-    return bouquetDetailsDemo;
+async function loadBouquet(listingId?: string): Promise<BouquetDetails | null> {
+  if (!listingId) {
+    return null;
   }
-  return {
-    ...bouquetDetailsDemo,
-    id: listing.id,
-    title: listing.title,
-    unitPrice: parseFloat(listing.price.replace('$', '')),
-    images: [listing.image],
-  };
-};
+
+  const item = await getFlowerItem(listingId);
+  if (!item) {
+    return null;
+  }
+
+  const [stats, seller, reviews] = await Promise.all([getFlowerItemStats(listingId), getSeller(item.sellerId), listReviews(listingId)]);
+
+  return toBouquetDetails(item, stats, seller, reviews);
+}
+
+function useBouquet(listingId?: string) {
+  const [bouquet, setBouquet] = useState<BouquetDetails | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+
+    loadBouquet(listingId)
+      .then(result => {
+        if (!cancelled) {
+          setBouquet(result);
+        }
+      })
+      .catch(console.error)
+      .finally(() => {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [listingId]);
+
+  return { bouquet, loading };
+}
 
 export function Details() {
   const navigation = useAppNavigation();
   const { params } = useAppNavRoute<typeof pages.Details>();
   const { addItem } = useCart();
-  const bouquet = getBouquet(params?.listingId);
+  const { bouquet, loading } = useBouquet(params?.listingId);
+
+  if (loading) {
+    return (
+      <View style={styles.loadingContainer}>
+        <ActivityIndicator color={PRIMARY_ICON_COLOR} />
+      </View>
+    );
+  }
+
+  if (!bouquet) {
+    return (
+      <View style={styles.loadingContainer}>
+        <Text style={styles.notFoundText}>{detailsLabels.notFound}</Text>
+      </View>
+    );
+  }
 
   const handleAddToCart = () => {
     addItem({
@@ -80,6 +127,17 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#FFFFFF',
+  },
+  loadingContainer: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#FFFFFF',
+  },
+  notFoundText: {
+    fontFamily: 'Inter',
+    fontSize: 14,
+    color: '#565E6C',
   },
   scroll: {
     paddingBottom: 24,
