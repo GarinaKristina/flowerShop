@@ -317,3 +317,105 @@ export type CartItem = {
 export const searchLabels = {
   recommendedForYou: 'Recommended for You',
 };
+
+export const deliveryMethodLabels = {
+  title: 'Delivery Method',
+  checkoutFlow: 'Checkout Flow',
+  heading: 'Delivery Details',
+  delivery: 'Delivery',
+  deliveryHint: 'To your door',
+  pickup: 'Pickup',
+  pickupHint: 'From store',
+  selectAddress: 'Select Address',
+  addNew: 'Add New',
+  edit: 'Edit',
+  defaultTag: 'Default',
+  deliveryNote: 'Delivery Note',
+  deliveryNoteText: 'Your flowers will be delivered in a temperature-controlled vehicle to keep them fresh.',
+  estimatedDelivery: 'Estimated Delivery',
+  estimatedDeliveryValue: 'Today, 2:00 PM - 4:00 PM',
+  deliveryFee: 'Delivery Fee',
+  continueToPayment: 'Continue to Payment',
+};
+
+export type DeliveryMode = 'delivery' | 'pickup';
+
+export type DeliveryAddress = {
+  id: string;
+  label: string;
+  type: 'home' | 'office';
+  address: string;
+  phone: string;
+  isDefault: boolean;
+};
+
+export const deliveryAddressesDemoData: DeliveryAddress[] = [
+  {
+    id: '1',
+    label: 'Home',
+    type: 'home',
+    address: '123 Magnolia Blvd, Suite 402 Los Angeles, CA 90012',
+    phone: '+1 (555) 012-3456',
+    isDefault: true,
+  },
+  {
+    id: '2',
+    label: 'Office',
+    type: 'office',
+    address: '789 Sunset Avenue, Tech Park Santa Monica, CA 90401',
+    phone: '+1 (555) 987-6543',
+    isDefault: false,
+  },
+];
+
+export const TAX_RATE = 0.08;
+
+export const paymentLabels = {
+  title: 'Payment',
+  heading: 'Payment Method',
+  secure: 'Secure',
+  addNewCard: 'Add New Card',
+  orderSummary: 'Order Summary',
+  subtotal: 'Subtotal',
+  deliveryFee: 'Delivery Fee',
+  free: 'FREE',
+  estimatedTax: 'Estimated Tax',
+  total: 'Total',
+  securityNote: 'Your payment information is encrypted and processed securely. We never store your full card details.',
+  promoPlaceholder: 'Enter Promo Code',
+  apply: 'APPLY',
+  placeOrder: 'Place Order',
+  terms: 'By clicking place order you agree to our terms of service',
+};
+
+export type PaymentMethodType = 'apple' | 'google' | 'card';
+
+export type PaymentMethodItem = {
+  id: string;
+  type: PaymentMethodType;
+  title: string;
+  subtitle: string;
+};
+
+export const paymentMethodsDemoData: PaymentMethodItem[] = [
+  { id: 'apple', type: 'apple', title: 'Apple Pay', subtitle: 'One-tap secure payment' },
+  { id: 'google', type: 'google', title: 'Google Pay', subtitle: 'Fast checkout with Google' },
+  { id: 'visa', type: 'card', title: 'Visa •••• 4242', subtitle: 'Expires 12/26' },
+];
+
+export const orderPlacedLabels = {
+  title: 'Order Placed!',
+  subtitle: 'Your fresh blooms are being prepared with love and care.',
+  orderNumber: 'Order',
+  confirmed: 'Confirmed',
+  estimatedDelivery: 'Estimated Delivery',
+  estimatedDeliveryValue: 'Today, between 2:00 PM - 5:00 PM',
+  deliveryType: 'Standard Delivery • Local Florist',
+  items: 'Items',
+  viewFullOrder: 'View Full Order Details',
+  trackOrder: 'Track Order',
+  home: 'Home',
+  share: 'Share',
+  confirmationEmail: 'A confirmation email has been sent to your registered address. Need help?',
+  contactSupport: 'Contact Support',
+};

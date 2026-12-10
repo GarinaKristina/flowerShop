@@ -19,6 +19,9 @@ export const pages = {
   Settings: 'Settings',
   FilterBouquets: 'FilterBouquets',
   Details: 'Details',
+  DeliveryMethod: 'DeliveryMethod',
+  Payment: 'Payment',
+  OrderPlaced: 'OrderPlaced',
 } as const;
 
 export type RootStackParamList = {
@@ -39,6 +42,9 @@ export type RootStackParamList = {
   [pages.Settings]: undefined;
   [pages.FilterBouquets]: undefined;
   [pages.Details]: { listingId?: string } | undefined;
+  [pages.DeliveryMethod]: undefined;
+  [pages.Payment]: undefined;
+  [pages.OrderPlaced]: { orderId: string; itemTitles: string[] };
 };
 
 export type RootStackScreenProps<T extends keyof RootStackParamList> = NativeStackScreenProps<RootStackParamList, T>;
