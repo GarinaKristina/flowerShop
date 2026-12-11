@@ -132,13 +132,12 @@ export async function listFlowerItemStats(): Promise<Record<string, FlowerItemSt
   return snapshot.val() as Record<string, FlowerItemStats>;
 }
 
-export async function createFlowerItem(item: Omit<FlowerItem, 'createdAt'>): Promise<string> {
-  const itemsRef = ref(getDatabase(), paths.flowerItems);
-  const newItemRef = push(itemsRef);
+export function newFlowerItemId(): string {
+  return push(ref(getDatabase(), paths.flowerItems)).key as string;
+}
 
-  await set(newItemRef, { ...item, createdAt: new Date().toISOString() });
-
-  return newItemRef.key as string;
+export async function createFlowerItem(itemId: string, item: Omit<FlowerItem, 'createdAt'>): Promise<void> {
+  await set(ref(getDatabase(), paths.flowerItem(itemId)), { ...item, createdAt: new Date().toISOString() });
 }
 
 export async function setFlowerItemStatus(itemId: string, status: FlowerItem['status']): Promise<void> {

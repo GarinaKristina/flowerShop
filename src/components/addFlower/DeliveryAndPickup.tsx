@@ -6,7 +6,14 @@ import { ToggleCard } from '../common/ToggleCard';
 import { Typography } from '../common/Typography';
 import { deliveryLabels } from '../../constants/mainInfo';
 
-export function DeliveryAndPickup() {
+type DeliveryAndPickupProps = {
+  homeDelivery: boolean;
+  onHomeDeliveryChange: (isOn: boolean) => void;
+  inStorePickup: boolean;
+  onInStorePickupChange: (isOn: boolean) => void;
+};
+
+export function DeliveryAndPickup({ homeDelivery, onHomeDeliveryChange, inStorePickup, onInStorePickupChange }: DeliveryAndPickupProps) {
   return (
     <View style={styles.section}>
       <Typography variant="subtitle2" style={styles.title}>
@@ -17,7 +24,8 @@ export function DeliveryAndPickup() {
         Icon={Truck}
         title={deliveryLabels.homeDelivery}
         subtitle={deliveryLabels.homeDeliveryDescription}
-        initialValue
+        initialValue={homeDelivery}
+        onValueChange={onHomeDeliveryChange}
         style={styles.card}
         badgeStyle={styles.deliveryBadge}
         iconColor={PRIMARY_ICON_COLOR}
@@ -27,7 +35,8 @@ export function DeliveryAndPickup() {
         Icon={Store}
         title={deliveryLabels.inStorePickup}
         subtitle={deliveryLabels.inStorePickupDescription}
-        initialValue
+        initialValue={inStorePickup}
+        onValueChange={onInStorePickupChange}
         style={styles.card}
         badgeStyle={styles.pickupBadge}
         iconColor="#E57373"
