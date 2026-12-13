@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View, ScrollView } from 'react-native';
+import {  Alert, StyleSheet, Text, TouchableOpacity, View, ScrollView } from 'react-native';
 import { ArrowRight } from 'lucide-react-native';
 
 import { UserRole } from '../components/common/UserRole';
@@ -10,23 +10,77 @@ import { mainHeader } from '../constants/mainHeader';
 import { buyerRoleDescription, sellerRoleDescription } from '../constants/userRoleDescription';
 import { pages } from '../constants/navigation';
 import { useAppNavigation } from '../hooks/useAppNavigation';
+import { useRoute, RouteProp } from '@react-navigation/native';
+import { RootStackParamList } from '../constants/navigation';
+import { useRegistrationDraft } from '../context/RegistrationDraftContext';
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+} from '@react-native-firebase/auth';
 
+import { createUserProfile } from '../firebase/database';
 type SelectedRole = 'Buyer' | 'Seller' | null;
+
+type RoleSelectionRouteProp = RouteProp<
+  RootStackParamList,
+  typeof pages.RoleSelection
+>;
 
 export function RoleSelection() {
   const navigation = useAppNavigation();
-  const [selectedRole, setSelectedRole] = useState<SelectedRole>(null);
+  const { password, clearPassword } = useRegistrationDraft();
 
-  const onContinue = () => {
+  const route = useRoute<RoleSelectionRouteProp>();
+  const { registration } = route.params;
+
+  const [selectedRole, setSelectedRole] = useState<SelectedRole>(null);
+  
+const onContinue = async () => {
+  if (!selectedRole) {
+    return;
+  }
+
+  if (!password) {
+    Alert.alert(
+      'Registration error',
+      'Password not found. Please return to registration.',
+    );
+    return;
+  }
+
+  try {
+    const credential = await createUserWithEmailAndPassword(
+      getAuth(),
+      registration.email,
+      password,
+    );
+
+    await createUserProfile(credential.user.uid, {
+      firstName: registration.firstName,
+      lastName: registration.lastName,
+      email: registration.email,
+      dateOfBirth: registration.birthDate,
+      role: selectedRole === 'Buyer' ? 'buyer' : 'seller',
+    });
+
+    
+    clearPassword();
+
+ 
     if (selectedRole === 'Buyer') {
       navigation.navigate(pages.BuyerAccount);
-      return;
-    }
-    if (selectedRole === 'Seller') {
+    } else {
       navigation.navigate(pages.SellerDashboard);
-      return;
     }
-  };
+  } catch (error) {
+    console.error('Registration error:', error);
+
+    Alert.alert(
+      'Registration error',
+      error instanceof Error ? error.message : 'Something went wrong.',
+    );
+  }
+};
   return (
     <View style={styles.screen}>
       <ScrollView>

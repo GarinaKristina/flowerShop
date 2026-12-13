@@ -13,6 +13,7 @@ import { Typography } from '../components/common/Typography';
 import { pages } from '../constants/navigation';
 import { useAppNavigation } from '../hooks/useAppNavigation';
 import { mainLabels, placeholders, signUpLabels, validationMessages } from '../constants/mainInfo';
+import { useRegistrationDraft } from '../context/RegistrationDraftContext';
 
 const emailRegexp = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const nameRegexp = /^[A-Za-z' -]+$/;
@@ -44,7 +45,7 @@ type SignUpFormValues = yup.InferType<typeof schema>;
 
 export function SignUp() {
   const navigation = useAppNavigation();
-
+const { setPassword } = useRegistrationDraft();
   const { control, handleSubmit, formState } = useForm<SignUpFormValues>({
     defaultValues: {
       firstName: defaultName,
@@ -58,10 +59,18 @@ export function SignUp() {
     mode: 'onChange',
   });
 
-  const onSubmit = () => navigation.navigate(pages.RoleSelection);
-  // const save = (values:FormValue)=> {
-  //   fetch(......)
-  // }
+const onSubmit = (values: SignUpFormValues) => {
+  setPassword(values.password);
+
+  navigation.navigate(pages.RoleSelection, {
+    registration: {
+      firstName: values.firstName,
+      lastName: values.lastName,
+      email: values.email,
+      birthDate: values.birthDate.toISOString(),
+    },
+  });
+};
   return (
     <ScrollView style={styles.container}>
       <View style={styles.row}>

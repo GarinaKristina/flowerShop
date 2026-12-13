@@ -1,4 +1,10 @@
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+
+import { getUserProfile } from '../firebase/database';
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+} from '@react-native-firebase/auth';
+import {Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import React from 'react';
 import InputComponent from '../components/common/Input';
 import { Typography } from '../components/common/Typography';
@@ -15,6 +21,35 @@ export function SignIn() {
 
   const isFormValid = email.trim() !== '' && password.trim() !== '';
 
+const handleSignIn = async () => {
+  try {
+    const credential = await signInWithEmailAndPassword(
+      getAuth(),
+      email.trim(),
+      password,
+    );
+
+    const userProfile = await getUserProfile(credential.user.uid);
+
+    if (!userProfile) {
+      Alert.alert('Sign in error', 'User profile not found.');
+      return;
+    }
+
+    if (userProfile.role === 'buyer') {
+      navigation.navigate(pages.BuyerAccount);
+    } else {
+      navigation.navigate(pages.SellerDashboard);
+    }
+  } catch (error) {
+    console.error('Sign in error:', error);
+
+    Alert.alert(
+      'Sign in error',
+      error instanceof Error ? error.message : 'Something went wrong.',
+    );
+  }
+};
   return (
     <ScrollView style={styles.container}>
       <View style={styles.row}>
@@ -35,7 +70,11 @@ export function SignIn() {
           />
         </View>
         <View>
-          <TouchableOpacity style={styles.signInButton} disabled={!isFormValid}>
+         <TouchableOpacity
+  style={styles.signInButton}
+  disabled={!isFormValid}
+  onPress={handleSignIn}
+>
             <Typography variant="button">{buttonNames.signIn}</Typography>
           </TouchableOpacity>
         </View>
