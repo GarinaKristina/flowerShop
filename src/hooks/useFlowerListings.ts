@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { listFlowerItemStats, listFlowerItems } from '../firebase/database';
 import { ListingItem } from '../constants/mainInfo';
-import { toListingItem } from '../utils/listings';
+import { matchesFilters, toListingItem } from '../utils/listings';
+import type { BouquetFilters } from './useBouquetFilters';
 
-export function useFlowerListings(enabled = true) {
+export function useFlowerListings(enabled = true, filters?: BouquetFilters) {
   const [listings, setListings] = useState<ListingItem[]>([]);
   const [loading, setLoading] = useState(enabled);
 
@@ -22,14 +23,17 @@ export function useFlowerListings(enabled = true) {
         return;
       }
 
-      setListings(items.filter(item => item.status === 'active').map(item => toListingItem(item, statsById[item.id])));
+      const activeItems = items.filter(item => item.status === 'active');
+      const matchingItems = filters ? activeItems.filter(item => matchesFilters(item, filters)) : activeItems;
+
+      setListings(matchingItems.map(item => toListingItem(item, statsById[item.id])));
       setLoading(false);
     })();
 
     return () => {
       cancelled = true;
     };
-  }, [enabled]);
+  }, [enabled, filters]);
 
   return { listings, loading };
 }

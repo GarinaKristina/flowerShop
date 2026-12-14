@@ -283,6 +283,10 @@ export type BouquetDetails = {
     rating: number;
     reviewsCount: string;
     tags: { label: string; tone: 'primary' | 'accent' }[];
+    location?: {
+      latitude: number;
+      longitude: number;
+    };
   };
   reviews: BouquetReview[];
 };

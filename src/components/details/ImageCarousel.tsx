@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { NativeScrollEvent, NativeSyntheticEvent, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
-import { Maximize2 } from 'lucide-react-native';
+import { Modal, NativeScrollEvent, NativeSyntheticEvent, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Maximize2, X } from 'lucide-react-native';
 import { SmartImage } from '../common/SmartImage';
 import { ImageSource } from '../../utils/styles';
 
@@ -11,8 +11,9 @@ type ImageCarouselProps = {
 const IMAGE_HEIGHT = 360;
 
 export function ImageCarousel({ images }: ImageCarouselProps) {
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
   const [activeIndex, setActiveIndex] = useState(0);
+  const [zoomVisible, setZoomVisible] = useState(false);
 
   const onScrollEnd = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     setActiveIndex(Math.round(event.nativeEvent.contentOffset.x / width));
@@ -25,14 +26,25 @@ export function ImageCarousel({ images }: ImageCarouselProps) {
           <SmartImage key={index} source={source} style={{ width, height: IMAGE_HEIGHT }} resizeMode="cover" />
         ))}
       </ScrollView>
-      <View style={styles.expandButton}>
+      <Pressable style={styles.expandButton} onPress={() => setZoomVisible(true)} hitSlop={8}>
         <Maximize2 size={16} color="#FFFFFF" />
-      </View>
+      </Pressable>
       <View style={styles.dots}>
         {images.map((_, index) => (
           <View key={index} style={[styles.dot, index === activeIndex && styles.activeDot]} />
         ))}
       </View>
+
+      <Modal visible={zoomVisible} transparent animationType="fade" onRequestClose={() => setZoomVisible(false)}>
+        <View style={styles.zoomContainer}>
+          <Pressable style={styles.closeButton} onPress={() => setZoomVisible(false)} hitSlop={8}>
+            <X size={22} color="#FFFFFF" />
+          </Pressable>
+          <ScrollView maximumZoomScale={3} minimumZoomScale={1} centerContent contentContainerStyle={styles.zoomContent}>
+            <SmartImage source={images[activeIndex]} style={{ width, height }} resizeMode="contain" />
+          </ScrollView>
+        </View>
+      </Modal>
     </View>
   );
 }
@@ -67,5 +79,26 @@ const styles = StyleSheet.create({
   activeDot: {
     width: 18,
     backgroundColor: '#FFFFFF',
+  },
+  zoomContainer: {
+    flex: 1,
+    backgroundColor: '#000000',
+  },
+  zoomContent: {
+    flexGrow: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  closeButton: {
+    position: 'absolute',
+    top: 48,
+    right: 16,
+    zIndex: 1,
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });
