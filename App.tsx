@@ -33,16 +33,11 @@ import { CartHeaderRight } from './src/components/cart/CartHeaderRight';
 import { CartProvider } from './src/context/CartContext';
 import { FavoritesProvider } from './src/context/FavoritesContext';
 import { AuthProvider } from './src/context/AuthContext';
-// import { getAuth, signInAnonymously } from '@react-native-firebase/auth';
 import {
   RegistrationDraftProvider,
 } from './src/context/RegistrationDraftContext';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
-
-// signInAnonymously(getAuth())
-//   .then(() => console.log('You are sign in!'))
-//   .catch(console.error);
 
 function App() {
   return (

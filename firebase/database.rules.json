@@ -25,7 +25,7 @@
     },
 
     "flowerItems": {
-      ".read": "auth != null",
+     ".read": true,
       ".indexOn": ["sellerId"],
       "$itemId": {
         ".write": "auth != null && (data.exists() ? data.child('sellerId').val() === auth.uid : newData.child('sellerId').val() === auth.uid)"
@@ -33,7 +33,7 @@
     },
 
     "flowerItemStats": {
-      ".read": "auth != null"
+     ".read": true
     },
 
     "reviews": {

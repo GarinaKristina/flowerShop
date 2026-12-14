@@ -10,22 +10,9 @@ import { Search } from 'lucide-react-native';
 import { placeholders } from '../constants/mainInfo';
 import { useAppNavigation } from '../hooks/useAppNavigation';
 import { pages } from '../constants/navigation';
-import { useAuth } from '../context/AuthContext';
 
 export function BuyerHome() {
-  const { user, loading } = useAuth();
-
   const navigation = useAppNavigation();
-
-  React.useEffect(() => {
-  if (!loading && !user) {
-    navigation.navigate(pages.SignIn);
-  }
-}, [loading, user, navigation]);
-
-if (loading || !user) {
-  return null;
-}
   return (
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.screen}>
