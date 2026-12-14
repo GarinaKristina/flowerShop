@@ -1,10 +1,9 @@
-
 import { getUserProfile } from '../firebase/database';
-import {
-  getAuth,
-  signInWithEmailAndPassword,
-} from '@react-native-firebase/auth';
-import {Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { signInWithGoogle } from '../firebase/googleAuth';
+import { useRegistrationDraft } from '../context/RegistrationDraftContext';
+import type { UserRole } from '../firebase/types';
+import { getAuth, signInWithEmailAndPassword } from '@react-native-firebase/auth';
+import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import React from 'react';
 import InputComponent from '../components/common/Input';
 import { Typography } from '../components/common/Typography';
@@ -16,40 +15,71 @@ import { mainLabels, placeholders } from '../constants/mainInfo';
 
 export function SignIn() {
   const navigation = useAppNavigation();
+  const { clearPassword } = useRegistrationDraft();
   const [email, setEmail] = React.useState('');
   const [password, setPassword] = React.useState('');
 
   const isFormValid = email.trim() !== '' && password.trim() !== '';
 
-const handleSignIn = async () => {
-  try {
-    const credential = await signInWithEmailAndPassword(
-      getAuth(),
-      email.trim(),
-      password,
-    );
+  const handleSignIn = async () => {
+    try {
+      const credential = await signInWithEmailAndPassword(getAuth(), email.trim(), password);
 
-    const userProfile = await getUserProfile(credential.user.uid);
+      const userProfile = await getUserProfile(credential.user.uid);
 
-    if (!userProfile) {
-      Alert.alert('Sign in error', 'User profile not found.');
-      return;
+      if (!userProfile) {
+        Alert.alert('Sign in error', 'User profile not found.');
+        return;
+      }
+
+      openHome(userProfile.role);
+    } catch (error) {
+      console.error('Sign in error:', error);
+
+      Alert.alert('Sign in error', error instanceof Error ? error.message : 'Something went wrong.');
     }
+  };
 
-    if (userProfile.role === 'buyer') {
+  const openHome = (role: UserRole) => {
+    if (role === 'buyer') {
       navigation.navigate(pages.BuyerAccount);
     } else {
       navigation.navigate(pages.SellerDashboard);
     }
-  } catch (error) {
-    console.error('Sign in error:', error);
+  };
 
-    Alert.alert(
-      'Sign in error',
-      error instanceof Error ? error.message : 'Something went wrong.',
-    );
-  }
-};
+  const handleGoogleSignIn = async () => {
+    try {
+      const user = await signInWithGoogle();
+
+      if (!user) {
+        return;
+      }
+
+      const userProfile = await getUserProfile(user.uid);
+
+      if (userProfile) {
+        openHome(userProfile.role);
+        return;
+      }
+
+      clearPassword();
+      const [firstName = '', ...otherNames] = (user.displayName ?? '').trim().split(/\s+/);
+
+      navigation.navigate(pages.RoleSelection, {
+        registration: {
+          firstName,
+          lastName: otherNames.join(' '),
+          email: user.email ?? '',
+        },
+        socialSignIn: true,
+      });
+    } catch (error) {
+      console.error('Google sign in error:', error);
+
+      Alert.alert('Sign in error', 'Google sign-in failed. Please try again.');
+    }
+  };
   return (
     <ScrollView style={styles.container}>
       <View style={styles.row}>
@@ -70,12 +100,13 @@ const handleSignIn = async () => {
           />
         </View>
         <View>
-         <TouchableOpacity
-  style={styles.signInButton}
-  disabled={!isFormValid}
-  onPress={handleSignIn}
->
+          <TouchableOpacity style={styles.signInButton} disabled={!isFormValid} onPress={handleSignIn}>
             <Typography variant="button">{buttonNames.signIn}</Typography>
+          </TouchableOpacity>
+        </View>
+        <View>
+          <TouchableOpacity style={styles.googleButton} onPress={handleGoogleSignIn}>
+            <Typography variant="button">{buttonNames.continueWithGoogle}</Typography>
           </TouchableOpacity>
         </View>
       </View>
@@ -118,6 +149,16 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.12,
     shadowRadius: 2,
     elevation: 2,
+  },
+  googleButton: {
+    height: 46,
+    width: 200,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#DEE1E6',
   },
   buttonHover: {
     color: '#565D6DFF',

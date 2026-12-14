@@ -25,9 +25,10 @@ export const pages = {
 } as const;
 
 export type RootStackParamList = {
- [pages.RoleSelection]: {
-  registration: RegistrationData;
-};
+  [pages.RoleSelection]: {
+    registration: RegistrationData;
+    socialSignIn?: boolean;
+  };
   [pages.BuyerHome]: { filters?: BouquetFilters } | undefined;
   [pages.SellerHome]: undefined;
   [pages.BuyerAccount]: undefined;
@@ -51,10 +52,9 @@ export type RootStackParamList = {
 
 export type RootStackScreenProps<T extends keyof RootStackParamList> = NativeStackScreenProps<RootStackParamList, T>;
 
-
 export type RegistrationData = {
   firstName: string;
   lastName: string;
-  birthDate: string;
+  birthDate?: string;
   email: string;
 };
