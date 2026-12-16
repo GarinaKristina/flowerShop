@@ -3,6 +3,7 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { ListingItem, mainLabels } from '../../constants/mainInfo';
 import { listFlowerItems, listFlowerItemStats } from '../../firebase/database';
 import { toListingItem } from '../../utils/listings';
+import { reportError } from '../../utils/crashReporting';
 import { ListingCard } from '../common/ListingCard';
 import { layoutStyles, Typography } from '../common/Typography';
 
@@ -18,7 +19,7 @@ export function FeaturedForYou() {
           setListings(items.filter(item => item.status === 'active').map(item => toListingItem(item, statsById[item.id])));
         }
       })
-      .catch(console.error);
+      .catch(error => reportError(error, 'Loading featured listings failed'));
 
     return () => {
       cancelled = true;

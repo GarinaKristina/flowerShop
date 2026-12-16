@@ -12,6 +12,7 @@ import { createFlowerItem, newFlowerItemId } from '../firebase/database';
 import { uploadFlowerImage } from '../firebase/storage';
 import { useAppNavigation } from '../hooks/useAppNavigation';
 import { useFlowerPhotos } from '../hooks/useFlowerPhotos';
+import { reportError } from '../utils/crashReporting';
 
 const fileExtensionOf = (uri: string) => uri.split('?')[0].split('.').pop()?.toLowerCase() ?? '';
 
@@ -80,7 +81,7 @@ export function AddFlower() {
 
       navigation.goBack();
     } catch (error) {
-      console.error('Publishing the listing failed', error);
+      reportError(error, 'Publishing the listing failed');
       Alert.alert('Could not publish', 'Something went wrong. Please try again.');
     } finally {
       setPublishing(false);

@@ -52,7 +52,11 @@
   "sellers/demo-seller-grace": {
     "profile": {
       "shopName": "Grace's Floral Studio",
-      "city": "New York"
+      "city": "New York",
+      "location": {
+        "latitude": 40.7128,
+        "longitude": -74.006
+      }
     },
     "stats": {
       "rating": 4.9,
