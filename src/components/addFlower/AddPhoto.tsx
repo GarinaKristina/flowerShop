@@ -3,15 +3,20 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Typography } from '../common/Typography';
 import { PhotoTile } from './PhotoTile';
 import { EmptyPhotoTile } from './EmptyPhotoTile';
-import { useFlowerPhotos } from '../../hooks/useFlowerPhotos';
 import { addFlowerLabels } from '../../constants/mainInfo';
 
 const COLUMNS = 3;
 const GAP = 12;
 const PADDING = 16;
 
-export function AddPhoto() {
-  const { photos, freeSlots, addPhotos, removePhoto } = useFlowerPhotos();
+type AddPhotoProps = {
+  photos: string[];
+  freeSlots: number;
+  addPhotos: () => void;
+  removePhoto: (uri: string) => void;
+};
+
+export function AddPhoto({ photos, freeSlots, addPhotos, removePhoto }: AddPhotoProps) {
   const { width } = useWindowDimensions();
 
   const freeWidth = width - PADDING * 2 - GAP * (COLUMNS - 1);

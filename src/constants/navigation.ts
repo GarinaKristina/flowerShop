@@ -19,10 +19,16 @@ export const pages = {
   Settings: 'Settings',
   FilterBouquets: 'FilterBouquets',
   Details: 'Details',
+  DeliveryMethod: 'DeliveryMethod',
+  Payment: 'Payment',
+  OrderPlaced: 'OrderPlaced',
 } as const;
 
 export type RootStackParamList = {
-  [pages.RoleSelection]: undefined;
+  [pages.RoleSelection]: {
+    registration: RegistrationData;
+    socialSignIn?: boolean;
+  };
   [pages.BuyerHome]: { filters?: BouquetFilters } | undefined;
   [pages.SellerHome]: undefined;
   [pages.BuyerAccount]: undefined;
@@ -39,6 +45,16 @@ export type RootStackParamList = {
   [pages.Settings]: undefined;
   [pages.FilterBouquets]: undefined;
   [pages.Details]: { listingId?: string } | undefined;
+  [pages.DeliveryMethod]: undefined;
+  [pages.Payment]: undefined;
+  [pages.OrderPlaced]: { orderId: string; itemTitles: string[] };
 };
 
 export type RootStackScreenProps<T extends keyof RootStackParamList> = NativeStackScreenProps<RootStackParamList, T>;
+
+export type RegistrationData = {
+  firstName: string;
+  lastName: string;
+  birthDate?: string;
+  email: string;
+};

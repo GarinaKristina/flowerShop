@@ -1,3 +1,5 @@
+import { ImageSource } from '../utils/styles';
+
 export const appVersionData = 'BloomMarket v2.4.0 (Build 892)';
 
 export const placeholders = {
@@ -196,7 +198,7 @@ export type ListingItem = {
   views: string;
   favorites: number;
   isEnabled: boolean;
-  image: ReturnType<typeof require>;
+  image: ImageSource;
 };
 
 export const userRoleLabelPrefix = "  I'm a ";
@@ -251,6 +253,7 @@ export const detailsLabels = {
   verifiedReviews: 'Verified Reviews',
   addToCart: 'Add to Cart',
   buyNow: 'Buy Now',
+  notFound: 'This bouquet is no longer available.',
 };
 
 export type BouquetReview = {
@@ -274,7 +277,7 @@ export type BouquetDetails = {
   waitTime: string;
   occasion: string;
   description: string;
-  images: ReturnType<typeof require>[];
+  images: ImageSource[];
   florist: {
     name: string;
     rating: number;
@@ -282,48 +285,6 @@ export type BouquetDetails = {
     tags: { label: string; tone: 'primary' | 'accent' }[];
   };
   reviews: BouquetReview[];
-};
-
-export const bouquetDetailsDemo: BouquetDetails = {
-  id: 'midnight-blush-premium-roses',
-  title: 'Midnight Blush Premium Roses',
-  category: 'Premium Roses',
-  unitPrice: 85,
-  rating: 4.8,
-  reviewsCount: '(245 reviews)',
-  freshness: 'Freshness: 7 Days',
-  delivery: 'Free Delivery',
-  location: '2.4 miles away',
-  waitTime: '45 - 60 mins',
-  occasion: 'Romance, Birthday',
-  description:
-    "An exquisite arrangement of 24 deep velvet red roses intertwined with delicate white baby's breath and fresh eucalyptus leaves. Hand-tied with a satin ribbon and delivered in a signature eco-friendly box. Perfect for expressing deep emotions.",
-  images: [require('../../assets/roses.jpeg'), require('../../assets/smth.jpeg'), require('../../assets/piones.jpeg')],
-  florist: {
-    name: "Grace's Floral Studio",
-    rating: 4.9,
-    reviewsCount: '(1.2k reviews)',
-    tags: [
-      { label: 'Top Rated', tone: 'primary' },
-      { label: 'Fast Shipping', tone: 'accent' },
-    ],
-  },
-  reviews: [
-    {
-      id: '1',
-      author: 'Elena Rodriguez',
-      postedAgo: '2 days ago',
-      rating: 5,
-      text: 'The flowers were even more beautiful in person! They lasted for over a week. Excellent delivery service.',
-    },
-    {
-      id: '2',
-      author: 'Marcus Chen',
-      postedAgo: '1 week ago',
-      rating: 4,
-      text: 'Beautiful arrangement. The scent is amazing. Delivery was slightly late but the quality made up for it.',
-    },
-  ],
 };
 
 export const cartLabels = {
@@ -350,9 +311,111 @@ export type CartItem = {
   category: string;
   unitPrice: number;
   quantity: number;
-  image: ReturnType<typeof require>;
+  image: ImageSource;
 };
 
 export const searchLabels = {
   recommendedForYou: 'Recommended for You',
+};
+
+export const deliveryMethodLabels = {
+  title: 'Delivery Method',
+  checkoutFlow: 'Checkout Flow',
+  heading: 'Delivery Details',
+  delivery: 'Delivery',
+  deliveryHint: 'To your door',
+  pickup: 'Pickup',
+  pickupHint: 'From store',
+  selectAddress: 'Select Address',
+  addNew: 'Add New',
+  edit: 'Edit',
+  defaultTag: 'Default',
+  deliveryNote: 'Delivery Note',
+  deliveryNoteText: 'Your flowers will be delivered in a temperature-controlled vehicle to keep them fresh.',
+  estimatedDelivery: 'Estimated Delivery',
+  estimatedDeliveryValue: 'Today, 2:00 PM - 4:00 PM',
+  deliveryFee: 'Delivery Fee',
+  continueToPayment: 'Continue to Payment',
+};
+
+export type DeliveryMode = 'delivery' | 'pickup';
+
+export type DeliveryAddress = {
+  id: string;
+  label: string;
+  type: 'home' | 'office';
+  address: string;
+  phone: string;
+  isDefault: boolean;
+};
+
+export const deliveryAddressesDemoData: DeliveryAddress[] = [
+  {
+    id: '1',
+    label: 'Home',
+    type: 'home',
+    address: '123 Magnolia Blvd, Suite 402 Los Angeles, CA 90012',
+    phone: '+1 (555) 012-3456',
+    isDefault: true,
+  },
+  {
+    id: '2',
+    label: 'Office',
+    type: 'office',
+    address: '789 Sunset Avenue, Tech Park Santa Monica, CA 90401',
+    phone: '+1 (555) 987-6543',
+    isDefault: false,
+  },
+];
+
+export const TAX_RATE = 0.08;
+
+export const paymentLabels = {
+  title: 'Payment',
+  heading: 'Payment Method',
+  secure: 'Secure',
+  addNewCard: 'Add New Card',
+  orderSummary: 'Order Summary',
+  subtotal: 'Subtotal',
+  deliveryFee: 'Delivery Fee',
+  free: 'FREE',
+  estimatedTax: 'Estimated Tax',
+  total: 'Total',
+  securityNote: 'Your payment information is encrypted and processed securely. We never store your full card details.',
+  promoPlaceholder: 'Enter Promo Code',
+  apply: 'APPLY',
+  placeOrder: 'Place Order',
+  terms: 'By clicking place order you agree to our terms of service',
+};
+
+export type PaymentMethodType = 'apple' | 'google' | 'card';
+
+export type PaymentMethodItem = {
+  id: string;
+  type: PaymentMethodType;
+  title: string;
+  subtitle: string;
+};
+
+export const paymentMethodsDemoData: PaymentMethodItem[] = [
+  { id: 'apple', type: 'apple', title: 'Apple Pay', subtitle: 'One-tap secure payment' },
+  { id: 'google', type: 'google', title: 'Google Pay', subtitle: 'Fast checkout with Google' },
+  { id: 'visa', type: 'card', title: 'Visa •••• 4242', subtitle: 'Expires 12/26' },
+];
+
+export const orderPlacedLabels = {
+  title: 'Order Placed!',
+  subtitle: 'Your fresh blooms are being prepared with love and care.',
+  orderNumber: 'Order',
+  confirmed: 'Confirmed',
+  estimatedDelivery: 'Estimated Delivery',
+  estimatedDeliveryValue: 'Today, between 2:00 PM - 5:00 PM',
+  deliveryType: 'Standard Delivery • Local Florist',
+  items: 'Items',
+  viewFullOrder: 'View Full Order Details',
+  trackOrder: 'Track Order',
+  home: 'Home',
+  share: 'Share',
+  confirmationEmail: 'A confirmation email has been sent to your registered address. Need help?',
+  contactSupport: 'Contact Support',
 };

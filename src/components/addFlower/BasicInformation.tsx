@@ -4,7 +4,27 @@ import InputComponent from '../common/Input';
 import { Typography } from '../common/Typography';
 import { addFlowerFieldLimits, addFlowerLabels, placeholders } from '../../constants/mainInfo';
 
-export function BasicInformation() {
+type BasicInformationProps = {
+  title: string;
+  onTitleChange: (text: string) => void;
+  description: string;
+  onDescriptionChange: (text: string) => void;
+  price: string;
+  onPriceChange: (text: string) => void;
+  stock: string;
+  onStockChange: (text: string) => void;
+};
+
+export function BasicInformation({
+  title,
+  onTitleChange,
+  description,
+  onDescriptionChange,
+  price,
+  onPriceChange,
+  stock,
+  onStockChange,
+}: BasicInformationProps) {
   return (
     <View style={styles.wrapper}>
       <Typography variant="sectionTitle">{addFlowerLabels.basicInformation}</Typography>
@@ -15,6 +35,8 @@ export function BasicInformation() {
       <InputComponent
         placeholderValue={placeholders.listingTitle}
         variant="outlined"
+        value={title}
+        onChangeText={onTitleChange}
         maxLength={addFlowerFieldLimits.listingTitle}
         style={styles.field}
       />
@@ -26,6 +48,8 @@ export function BasicInformation() {
         placeholderValue={placeholders.description}
         variant="outlined"
         multiline
+        value={description}
+        onChangeText={onDescriptionChange}
         maxLength={addFlowerFieldLimits.description}
         style={styles.descriptionField}
       />
@@ -40,6 +64,8 @@ export function BasicInformation() {
             variant="outlined"
             icon={<Text style={styles.currency}>{addFlowerLabels.currencySymbol}</Text>}
             inputMode="decimal"
+            value={price}
+            onChangeText={onPriceChange}
             maxLength={addFlowerFieldLimits.price}
             style={styles.field}
           />
@@ -53,6 +79,8 @@ export function BasicInformation() {
             placeholderValue={placeholders.stockQuantity}
             variant="outlined"
             inputMode="numeric"
+            value={stock}
+            onChangeText={onStockChange}
             maxLength={addFlowerFieldLimits.stockQuantity}
             style={styles.field}
           />

@@ -4,6 +4,8 @@ import { PRIMARY_ICON_COLOR } from '../constants/colors';
 export type ViewStyleProp = StyleProp<ViewStyle>;
 export type TextStyleProp = StyleProp<TextStyle>;
 
+export type ImageSource = number | string;
+
 export const toggleCardStyles = StyleSheet.create({
   container: {
     flexDirection: 'row',

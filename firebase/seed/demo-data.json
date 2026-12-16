@@ -1,0 +1,240 @@
+{
+  "users/demo-seller-grace": {
+    "role": "seller",
+    "firstName": "Grace",
+    "lastName": "Miller",
+    "email": "grace.miller@example.com",
+    "dateOfBirth": "1984-02-09",
+    "createdAt": "2026-06-01T09:00:00Z"
+  },
+  "users/demo-buyer-james": {
+    "role": "buyer",
+    "firstName": "James",
+    "lastName": "Wilson",
+    "email": "james.wilson@example.com",
+    "dateOfBirth": "1985-03-14",
+    "createdAt": "2026-09-05T10:00:00Z"
+  },
+  "users/demo-buyer-elena": {
+    "role": "buyer",
+    "firstName": "Elena",
+    "lastName": "Rodriguez",
+    "email": "elena.rodriguez@example.com",
+    "dateOfBirth": "1992-05-21",
+    "createdAt": "2026-07-10T10:00:00Z"
+  },
+  "users/demo-buyer-marcus": {
+    "role": "buyer",
+    "firstName": "Marcus",
+    "lastName": "Chen",
+    "email": "marcus.chen@example.com",
+    "dateOfBirth": "1988-11-03",
+    "createdAt": "2026-08-02T10:00:00Z"
+  },
+
+  "customers/demo-buyer-james": {
+    "addresses": {
+      "home": { "label": "Home", "street": "123 Demo Street", "city": "New York", "postalCode": "10001" }
+    }
+  },
+  "customers/demo-buyer-elena": {
+    "addresses": {
+      "home": { "label": "Home", "street": "45 Sample Avenue", "city": "New York", "postalCode": "10016" }
+    },
+    "walletBalance": 45
+  },
+  "customers/demo-buyer-marcus": {
+    "addresses": {
+      "home": { "label": "Home", "street": "78 Example Road", "city": "New York", "postalCode": "10019" }
+    }
+  },
+
+  "sellers/demo-seller-grace": {
+    "profile": {
+      "shopName": "Grace's Floral Studio",
+      "city": "New York"
+    },
+    "stats": {
+      "rating": 4.9,
+      "reviewsCount": 1200,
+      "badges": [
+        { "label": "Top Rated", "tone": "primary" },
+        { "label": "Fast Shipping", "tone": "accent" }
+      ]
+    }
+  },
+
+  "flowerItems/demo-midnight-rose-bouquet": {
+    "sellerId": "demo-seller-grace",
+    "title": "Midnight Rose Bouquet",
+    "description": "A dozen deep red roses wrapped in dark paper and tied with a velvet ribbon.",
+    "category": "Roses",
+    "price": 45,
+    "stock": 12,
+    "status": "active",
+    "flowerType": "Roses",
+    "color": "Red",
+    "freshnessLevel": "Premium",
+    "freshnessDays": 7,
+    "instantAvailability": true,
+    "homeDelivery": true,
+    "inStorePickup": true,
+    "occasions": ["Romance", "Anniversary"],
+    "prepTimeMinutes": { "min": 30, "max": 45 },
+    "images": ["flowerItems/demo-seller-grace/demo-midnight-rose-bouquet/1.jpeg"],
+    "createdAt": "2026-09-15T09:00:00Z"
+  },
+  "flowerItems/demo-spring-tulip-medley": {
+    "sellerId": "demo-seller-grace",
+    "title": "Spring Tulip Medley",
+    "description": "A bright mix of spring tulips in pink, yellow and cream, hand-tied and ready to gift.",
+    "category": "Tulips",
+    "price": 32.5,
+    "stock": 8,
+    "status": "active",
+    "flowerType": "Tulips",
+    "color": "Pink",
+    "freshnessLevel": "Farm Fresh",
+    "freshnessDays": 5,
+    "instantAvailability": false,
+    "homeDelivery": true,
+    "inStorePickup": true,
+    "occasions": ["Birthday", "Spring"],
+    "prepTimeMinutes": { "min": 45, "max": 60 },
+    "images": ["flowerItems/demo-seller-grace/demo-spring-tulip-medley/1.jpeg"],
+    "createdAt": "2026-10-02T09:00:00Z"
+  },
+  "flowerItems/demo-pure-white-lilies": {
+    "sellerId": "demo-seller-grace",
+    "title": "Pure White Lilies",
+    "description": "Elegant white lilies with fresh greenery. Paused until the next delivery from the farm.",
+    "category": "Lilies",
+    "price": 38,
+    "stock": 6,
+    "status": "paused",
+    "flowerType": "Lilies",
+    "color": "White",
+    "freshnessLevel": "Standard",
+    "freshnessDays": 7,
+    "instantAvailability": false,
+    "homeDelivery": true,
+    "inStorePickup": false,
+    "occasions": ["Sympathy", "Wedding"],
+    "prepTimeMinutes": { "min": 60, "max": 90 },
+    "images": ["flowerItems/demo-seller-grace/demo-pure-white-lilies/1.jpeg"],
+    "createdAt": "2026-10-20T09:00:00Z"
+  },
+  "flowerItems/demo-sunflower-sunshine": {
+    "sellerId": "demo-seller-grace",
+    "title": "Sunflower Sunshine",
+    "description": "Cheerful sunflowers with a touch of wheat. The easiest way to brighten someone's day.",
+    "category": "Sunflowers",
+    "price": 28,
+    "stock": 15,
+    "status": "active",
+    "flowerType": "Sunflowers",
+    "color": "Yellow",
+    "freshnessLevel": "Farm Fresh",
+    "freshnessDays": 6,
+    "instantAvailability": true,
+    "homeDelivery": true,
+    "inStorePickup": true,
+    "occasions": ["Birthday", "Get Well"],
+    "prepTimeMinutes": { "min": 30, "max": 45 },
+    "images": ["flowerItems/demo-seller-grace/demo-sunflower-sunshine/1.jpeg"],
+    "createdAt": "2026-11-05T09:00:00Z"
+  },
+  "flowerItems/demo-midnight-blush-premium-roses": {
+    "sellerId": "demo-seller-grace",
+    "title": "Midnight Blush Premium Roses",
+    "description": "An exquisite arrangement of 24 deep velvet red roses intertwined with delicate white baby's breath and fresh eucalyptus leaves. Hand-tied with a satin ribbon and delivered in a signature eco-friendly box. Perfect for expressing deep emotions.",
+    "category": "Premium Roses",
+    "price": 85,
+    "stock": 5,
+    "status": "active",
+    "flowerType": "Roses",
+    "color": "Red",
+    "freshnessLevel": "Premium",
+    "freshnessDays": 7,
+    "instantAvailability": false,
+    "homeDelivery": true,
+    "inStorePickup": false,
+    "occasions": ["Romance", "Birthday"],
+    "prepTimeMinutes": { "min": 45, "max": 60 },
+    "images": [
+      "flowerItems/demo-seller-grace/demo-midnight-blush-premium-roses/1.jpeg",
+      "flowerItems/demo-seller-grace/demo-midnight-blush-premium-roses/2.jpeg",
+      "flowerItems/demo-seller-grace/demo-midnight-blush-premium-roses/3.jpeg"
+    ],
+    "createdAt": "2026-08-20T09:00:00Z"
+  },
+
+  "flowerItemStats/demo-midnight-rose-bouquet": { "views": 1200, "favorites": 124, "rating": 4.7, "reviewsCount": 58 },
+  "flowerItemStats/demo-spring-tulip-medley": { "views": 890, "favorites": 86, "rating": 4.6, "reviewsCount": 31 },
+  "flowerItemStats/demo-pure-white-lilies": { "views": 420, "favorites": 45, "rating": 4.5, "reviewsCount": 17 },
+  "flowerItemStats/demo-sunflower-sunshine": { "views": 2300, "favorites": 210, "rating": 4.9, "reviewsCount": 102 },
+  "flowerItemStats/demo-midnight-blush-premium-roses": { "views": 3100, "favorites": 98, "rating": 4.8, "reviewsCount": 245 },
+
+  "reviews/demo-midnight-blush-premium-roses/demo-review-elena": {
+    "authorId": "demo-buyer-elena",
+    "authorName": "Elena Rodriguez",
+    "rating": 5,
+    "text": "The flowers were even more beautiful in person! They lasted for over a week. Excellent delivery service.",
+    "createdAt": "2026-12-02T14:30:00Z"
+  },
+  "reviews/demo-midnight-blush-premium-roses/demo-review-marcus": {
+    "authorId": "demo-buyer-marcus",
+    "authorName": "Marcus Chen",
+    "rating": 4,
+    "text": "Beautiful arrangement. The scent is amazing. Delivery was slightly late but the quality made up for it.",
+    "createdAt": "2026-11-27T18:10:00Z"
+  },
+
+  "orders/demo-order-james": {
+    "customerId": "demo-buyer-james",
+    "customerName": "James Wilson",
+    "deliveryAddress": { "label": "Home", "street": "123 Demo Street", "city": "New York", "postalCode": "10001" },
+    "sellerId": "demo-seller-grace",
+    "items": {
+      "demo-spring-tulip-medley": { "title": "Spring Tulip Medley", "unitPrice": 32.5, "quantity": 2 }
+    },
+    "note": "Please add a handwritten card.",
+    "subtotal": 65,
+    "deliveryCost": 12,
+    "total": 77,
+    "status": "new",
+    "createdAt": "2026-12-04T10:00:00Z"
+  },
+  "orders/demo-order-elena": {
+    "customerId": "demo-buyer-elena",
+    "customerName": "Elena Rodriguez",
+    "deliveryAddress": { "label": "Home", "street": "45 Sample Avenue", "city": "New York", "postalCode": "10016" },
+    "sellerId": "demo-seller-grace",
+    "items": {
+      "demo-midnight-blush-premium-roses": { "title": "Midnight Blush Premium Roses", "unitPrice": 85, "quantity": 1 }
+    },
+    "subtotal": 85,
+    "deliveryCost": 12,
+    "total": 97,
+    "status": "delivered",
+    "createdAt": "2026-12-01T09:15:00Z"
+  },
+  "orders/demo-order-marcus": {
+    "customerId": "demo-buyer-marcus",
+    "customerName": "Marcus Chen",
+    "deliveryAddress": { "label": "Home", "street": "78 Example Road", "city": "New York", "postalCode": "10019" },
+    "sellerId": "demo-seller-grace",
+    "items": {
+      "demo-midnight-blush-premium-roses": { "title": "Midnight Blush Premium Roses", "unitPrice": 85, "quantity": 1 }
+    },
+    "subtotal": 85,
+    "deliveryCost": 12,
+    "total": 97,
+    "status": "delivered",
+    "createdAt": "2026-11-26T16:40:00Z"
+  },
+
+  "favorites/demo-buyer-elena/demo-sunflower-sunshine": true,
+  "favorites/demo-buyer-elena/demo-midnight-rose-bouquet": true,
+  "favorites/demo-buyer-james/demo-pure-white-lilies": true
+}

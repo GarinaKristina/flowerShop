@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View, ScrollView } from 'react-native';
+import { Alert, StyleSheet, Text, TouchableOpacity, View, ScrollView } from 'react-native';
 import { ArrowRight } from 'lucide-react-native';
 
 import { UserRole } from '../components/common/UserRole';
@@ -10,21 +10,73 @@ import { mainHeader } from '../constants/mainHeader';
 import { buyerRoleDescription, sellerRoleDescription } from '../constants/userRoleDescription';
 import { pages } from '../constants/navigation';
 import { useAppNavigation } from '../hooks/useAppNavigation';
+import { useRoute, RouteProp } from '@react-navigation/native';
+import { RootStackParamList } from '../constants/navigation';
+import { useRegistrationDraft } from '../context/RegistrationDraftContext';
+import { getAuth, createUserWithEmailAndPassword } from '@react-native-firebase/auth';
 
+import { createUserProfile } from '../firebase/database';
 type SelectedRole = 'Buyer' | 'Seller' | null;
+
+type RoleSelectionRouteProp = RouteProp<RootStackParamList, typeof pages.RoleSelection>;
 
 export function RoleSelection() {
   const navigation = useAppNavigation();
+  const { password, clearPassword } = useRegistrationDraft();
+
+  const route = useRoute<RoleSelectionRouteProp>();
+  const { registration, socialSignIn } = route.params;
+
   const [selectedRole, setSelectedRole] = useState<SelectedRole>(null);
 
-  const onContinue = () => {
-    if (selectedRole === 'Buyer') {
-      navigation.navigate(pages.BuyerAccount);
+  const onContinue = async () => {
+    if (!selectedRole) {
       return;
     }
-    if (selectedRole === 'Seller') {
-      navigation.navigate(pages.SellerDashboard);
+
+    if (!socialSignIn && !password) {
+      Alert.alert('Registration error', 'Password not found. Please return to registration.');
       return;
+    }
+
+    try {
+      const uid = socialSignIn
+        ? getAuth().currentUser?.uid
+        : (await createUserWithEmailAndPassword(getAuth(), registration.email, password as string)).user.uid;
+
+      if (!uid) {
+        Alert.alert('Registration error', 'You are not signed in. Please sign in again.');
+        return;
+      }
+
+      await createUserProfile(uid, {
+        firstName: registration.firstName,
+        lastName: registration.lastName,
+        email: registration.email,
+        ...(registration.birthDate ? { dateOfBirth: registration.birthDate } : {}),
+        role: selectedRole === 'Buyer' ? 'buyer' : 'seller',
+      });
+
+      clearPassword();
+
+      if (selectedRole === 'Buyer') {
+        navigation.navigate(pages.BuyerAccount);
+      } else {
+        navigation.navigate(pages.SellerDashboard);
+      }
+    } catch (error) {
+      console.error('Registration error:', error);
+
+      const emailTaken = (error as { code?: string }).code === 'auth/email-already-in-use';
+
+      Alert.alert(
+        'Registration error',
+        emailTaken
+          ? 'This email is already registered. Try signing in instead.'
+          : error instanceof Error
+          ? error.message
+          : 'Something went wrong.',
+      );
     }
   };
   return (

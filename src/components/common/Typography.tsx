@@ -3,6 +3,7 @@ import { StyleSheet, Text, TextProps } from 'react-native';
 import { PRIMARY_ICON_COLOR, TEXT_PRIMARY, TEXT_SECONDARY } from '../../constants/colors';
 
 const variants = StyleSheet.create({
+  display: { fontFamily: 'Archivo', fontSize: 32, lineHeight: 40, fontWeight: '700', color: TEXT_PRIMARY },
   h4: { fontFamily: 'Archivo', fontSize: 24, lineHeight: 32, fontWeight: '700', color: TEXT_PRIMARY },
   h5: { fontFamily: 'Archivo', fontSize: 20, lineHeight: 28, fontWeight: '700', color: TEXT_PRIMARY },
   h6: { fontFamily: 'Archivo', fontSize: 16, lineHeight: 22, fontWeight: '700', color: TEXT_PRIMARY },
@@ -12,6 +13,7 @@ const variants = StyleSheet.create({
   subtitle2: { fontFamily: 'Archivo', fontSize: 14, lineHeight: 20, fontWeight: '700', color: TEXT_PRIMARY },
   sectionTitle: { fontFamily: 'Archivo', fontSize: 14, lineHeight: 20, fontWeight: '600', color: TEXT_PRIMARY },
   body1Bold: { fontFamily: 'Inter', fontSize: 16, fontWeight: '700', color: TEXT_PRIMARY },
+  bodyLarge: { fontFamily: 'Inter', fontSize: 18, lineHeight: 28, fontWeight: '400', color: TEXT_SECONDARY },
   body2: { fontFamily: 'Inter', fontSize: 14, lineHeight: 20, fontWeight: '400', color: TEXT_SECONDARY },
   body2Medium: { fontFamily: 'Inter', fontSize: 14, lineHeight: 20, fontWeight: '500', color: TEXT_PRIMARY },
   body2Bold: { fontFamily: 'Inter', fontSize: 14, fontWeight: '700', color: TEXT_PRIMARY },
@@ -23,8 +25,12 @@ const variants = StyleSheet.create({
   captionMuted: { fontFamily: 'Inter', fontSize: 12, color: '#ABABAB' },
   labelSmall: { fontFamily: 'Inter', fontSize: 12, lineHeight: 20, fontWeight: '600', color: TEXT_PRIMARY },
   overline: { fontFamily: 'Inter', fontSize: 10, lineHeight: 15, fontWeight: '500', color: TEXT_SECONDARY },
+  eyebrow: { fontFamily: 'Inter', fontSize: 11, lineHeight: 16, fontWeight: '600', letterSpacing: 0.8, color: TEXT_SECONDARY },
+  tag: { fontFamily: 'Inter', fontSize: 12, lineHeight: 16, fontWeight: '600', color: TEXT_PRIMARY },
+  tagSmall: { fontFamily: 'Inter', fontSize: 11, lineHeight: 16, fontWeight: '700', color: TEXT_PRIMARY },
   caption2: { fontFamily: 'Inter', fontSize: 10, lineHeight: 15, fontWeight: '400', color: TEXT_SECONDARY },
   meta: { fontFamily: 'Inter', fontSize: 13, color: '#9095A0' },
+  linkSmall: { fontFamily: 'Inter', fontSize: 13, lineHeight: 20, fontWeight: '600', color: PRIMARY_ICON_COLOR },
   link: { fontFamily: 'Inter', fontSize: 14, lineHeight: 22, fontWeight: '600', color: PRIMARY_ICON_COLOR },
   buttonSmall: { fontFamily: 'Inter', fontSize: 14, lineHeight: 22, fontWeight: '500', color: TEXT_PRIMARY },
   buttonMedium: { fontFamily: 'Inter', fontSize: 16, lineHeight: 22, fontWeight: '600', color: TEXT_PRIMARY },

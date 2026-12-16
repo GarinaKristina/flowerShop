@@ -25,15 +25,24 @@ import { Settings } from './src/pages/SettingsScreen';
 import { FilterBouquets } from './src/pages/FilterBouquets';
 import { Details } from './src/pages/DetailsScreen';
 import { DetailsHeaderRight } from './src/components/details/DetailsHeaderRight';
-import { cartLabels, detailsLabels } from './src/constants/mainInfo';
+import { DeliveryMethod } from './src/pages/DeliveryMethodScreen';
+import { Payment } from './src/pages/PaymentScreen';
+import { OrderPlaced } from './src/pages/OrderPlacedScreen';
+import { cartLabels, deliveryMethodLabels, detailsLabels, paymentLabels } from './src/constants/mainInfo';
 import { CartHeaderRight } from './src/components/cart/CartHeaderRight';
 import { CartProvider } from './src/context/CartContext';
 import { FavoritesProvider } from './src/context/FavoritesContext';
+import { AuthProvider } from './src/context/AuthContext';
+import {
+  RegistrationDraftProvider,
+} from './src/context/RegistrationDraftContext';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 function App() {
   return (
+<AuthProvider>
+    <RegistrationDraftProvider>
     <CartProvider>
       <FavoritesProvider>
         <NavigationContainer>
@@ -56,6 +65,9 @@ function App() {
             <Stack.Screen name={pages.Search} component={Search} options={{ title: 'Search' }} />
             <Stack.Screen name={pages.Favorites} component={Favorites} options={{ title: 'Favorites' }} />
             <Stack.Screen name={pages.Cart} component={Cart} options={{ title: cartLabels.title, headerRight: CartHeaderRight }} />
+            <Stack.Screen name={pages.DeliveryMethod} component={DeliveryMethod} options={{ title: deliveryMethodLabels.title }} />
+            <Stack.Screen name={pages.Payment} component={Payment} options={{ title: paymentLabels.title }} />
+            <Stack.Screen name={pages.OrderPlaced} component={OrderPlaced} options={{ headerShown: false, gestureEnabled: false }} />
             <Stack.Screen name={pages.RoleSelection} component={RoleSelection} options={{ title: 'Join BloomMarket' }} />
             <Stack.Screen
               name={pages.BuyerAccount}
@@ -83,7 +95,9 @@ function App() {
           </Stack.Navigator>
         </NavigationContainer>
       </FavoritesProvider>
-    </CartProvider>
+      </CartProvider>
+      </RegistrationDraftProvider>
+      </AuthProvider>
   );
 }
 

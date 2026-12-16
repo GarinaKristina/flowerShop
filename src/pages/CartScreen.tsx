@@ -9,9 +9,12 @@ import { CartItemCard } from '../components/cart/CartItemCard';
 import { DeliveryBanner } from '../components/cart/DeliveryBanner';
 import { OrderSummary } from '../components/cart/OrderSummary';
 import { cartLabels } from '../constants/mainInfo';
+import { pages } from '../constants/navigation';
 import { useCart } from '../context/CartContext';
+import { useAppNavigation } from '../hooks/useAppNavigation';
 
 export function Cart() {
+  const navigation = useAppNavigation();
   const { items, note, setNote, changeQuantity, removeItem, subtotal, deliveryCost, total } = useCart();
 
   return (
@@ -42,7 +45,11 @@ export function Cart() {
 
             <DeliveryBanner />
             <OrderSummary subtotal={subtotal} deliveryCost={deliveryCost} total={total} />
-            <ActionButton label={cartLabels.goToCheckout} style={styles.checkoutButton} />
+            <ActionButton
+              label={cartLabels.goToCheckout}
+              style={styles.checkoutButton}
+              onPress={() => navigation.navigate(pages.DeliveryMethod)}
+            />
           </>
         )}
       </ScrollView>

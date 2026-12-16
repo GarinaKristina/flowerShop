@@ -1,9 +1,10 @@
 import { PRIMARY_ICON_COLOR } from '../../constants/colors';
 import React from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Trash2 } from 'lucide-react-native';
 import { CartItem } from '../../constants/mainInfo';
 import { QuantityStepper } from './QuantityStepper';
+import { SmartImage } from '../common/SmartImage';
 
 type CartItemCardProps = {
   item: CartItem;
@@ -14,7 +15,7 @@ type CartItemCardProps = {
 export function CartItemCard({ item, onChangeQuantity, onRemove }: CartItemCardProps) {
   return (
     <View style={styles.card}>
-      <Image source={item.image} style={styles.image} resizeMode="cover" />
+      <SmartImage source={item.image} style={styles.image} resizeMode="cover" />
       <View style={styles.body}>
         <View style={styles.topRow}>
           <View style={styles.titleBlock}>

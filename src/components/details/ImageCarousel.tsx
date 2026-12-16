@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import { Image, NativeScrollEvent, NativeSyntheticEvent, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { NativeScrollEvent, NativeSyntheticEvent, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Maximize2 } from 'lucide-react-native';
+import { SmartImage } from '../common/SmartImage';
+import { ImageSource } from '../../utils/styles';
 
 type ImageCarouselProps = {
-  images: ReturnType<typeof require>[];
+  images: ImageSource[];
 };
 
 const IMAGE_HEIGHT = 360;
@@ -20,7 +22,7 @@ export function ImageCarousel({ images }: ImageCarouselProps) {
     <View>
       <ScrollView horizontal pagingEnabled showsHorizontalScrollIndicator={false} onMomentumScrollEnd={onScrollEnd}>
         {images.map((source, index) => (
-          <Image key={index} source={source} style={{ width, height: IMAGE_HEIGHT }} resizeMode="cover" />
+          <SmartImage key={index} source={source} style={{ width, height: IMAGE_HEIGHT }} resizeMode="cover" />
         ))}
       </ScrollView>
       <View style={styles.expandButton}>
