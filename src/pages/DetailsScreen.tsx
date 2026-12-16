@@ -7,8 +7,10 @@ import { pages } from '../constants/navigation';
 import { useAppNavigation } from '../hooks/useAppNavigation';
 import { useCart } from '../context/CartContext';
 import { useAppNavRoute } from '../hooks/useAppNavRoute';
+import { useUserLocation } from '../hooks/useUserLocation';
 import { getFlowerItem, getFlowerItemStats, getSeller, listReviews } from '../firebase/database';
 import { toBouquetDetails } from '../utils/bouquetDetails';
+import { distanceKm } from '../utils/location';
 import { reportError } from '../utils/crashReporting';
 import { ActionButton } from '../components/common/ActionButton';
 import { ImageCarousel } from '../components/details/ImageCarousel';
@@ -67,6 +69,7 @@ export function Details() {
   const { params } = useAppNavRoute<typeof pages.Details>();
   const { addItem } = useCart();
   const { bouquet, loading } = useBouquet(params?.listingId);
+  const userLocation = useUserLocation();
 
   if (loading) {
     return (
@@ -83,6 +86,8 @@ export function Details() {
       </View>
     );
   }
+
+  const floristDistance = userLocation && bouquet.florist.location ? distanceKm(userLocation, bouquet.florist.location) : undefined;
 
   const handleAddToCart = () => {
     addItem({
@@ -108,7 +113,7 @@ export function Details() {
         </View>
 
         <FloristCard florist={bouquet.florist} />
-        <FloristMap location={bouquet.florist.location} floristName={bouquet.florist.name} />
+        <FloristMap location={bouquet.florist.location} floristName={bouquet.florist.name} distanceKm={floristDistance} />
         <VerifiedReviews reviews={bouquet.reviews} />
       </ScrollView>
 

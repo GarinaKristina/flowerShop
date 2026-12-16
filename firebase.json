@@ -4,5 +4,8 @@
   },
   "storage": {
     "rules": "firebase/storage.rules"
+  },
+  "react-native": {
+    "crashlytics_debug_enabled": true
   }
 }

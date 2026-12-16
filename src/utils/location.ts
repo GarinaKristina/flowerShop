@@ -1,5 +1,4 @@
 import Geolocation from '@react-native-community/geolocation';
-import { Platform } from 'react-native';
 
 export type Coordinates = {
   latitude: number;
@@ -11,11 +10,6 @@ const EARTH_RADIUS_KM = 6371;
 Geolocation.setRNConfiguration({ skipPermissionRequests: false, authorizationLevel: 'whenInUse' });
 
 export function getCurrentCoordinates(): Promise<Coordinates> {
-  if (Platform.OS !== 'ios') {
-    // The Android runtime permission and manifest entries are not set up yet.
-    return Promise.reject(new Error('Location is only supported on iOS for now.'));
-  }
-
   return new Promise((resolve, reject) => {
     Geolocation.getCurrentPosition(
       position => resolve({ latitude: position.coords.latitude, longitude: position.coords.longitude }),
@@ -25,12 +19,19 @@ export function getCurrentCoordinates(): Promise<Coordinates> {
   });
 }
 
-const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
-
 export function distanceKm(from: Coordinates, to: Coordinates): number {
-  const dLat = toRadians(to.latitude - from.latitude);
-  const dLon = toRadians(to.longitude - from.longitude);
-  const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRadians(from.latitude)) * Math.cos(toRadians(to.latitude)) * Math.sin(dLon / 2) ** 2;
+  const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
 
-  return 2 * EARTH_RADIUS_KM * Math.asin(Math.sqrt(a));
+  const latDiff = toRadians(to.latitude - from.latitude);
+  const lonDiff = toRadians(to.longitude - from.longitude);
+
+  const haversine =
+    Math.sin(latDiff / 2) ** 2 + Math.cos(toRadians(from.latitude)) * Math.cos(toRadians(to.latitude)) * Math.sin(lonDiff / 2) ** 2;
+
+  return 2 * EARTH_RADIUS_KM * Math.asin(Math.sqrt(haversine));
+}
+
+export function formatDistance(km: number): string {
+  const meters = Math.round(km * 1000);
+  return meters < 1000 ? `${meters} m` : `${km.toFixed(1)} km`;
 }
