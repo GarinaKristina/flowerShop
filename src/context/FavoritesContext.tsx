@@ -3,6 +3,7 @@ import { ListingItem } from '../constants/mainInfo';
 import { useAuth } from './AuthContext';
 import { getFlowerItem, getFlowerItemStats, listFavoriteIds, setFavorite } from '../firebase/database';
 import { toListingItem } from '../utils/listings';
+import { reportError } from '../utils/crashReporting';
 
 type FavoritesContextValue = {
   favorites: ListingItem[];
@@ -37,7 +38,7 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
       if (!cancelled) {
         setFavorites(items.filter((item): item is ListingItem => item !== null));
       }
-    })().catch(console.error);
+    })().catch(error => reportError(error, 'Loading favorites failed'));
 
     return () => {
       cancelled = true;
@@ -51,7 +52,7 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
   function toggleFavorite(listing: ListingItem) {
     const nowFavorite = !isFavorite(listing.id);
     setFavorites(current => (nowFavorite ? [...current, listing] : current.filter(item => item.id !== listing.id)));
-    if (user) setFavorite(user.uid, listing.id, nowFavorite).catch(console.error);
+    if (user) setFavorite(user.uid, listing.id, nowFavorite).catch(error => reportError(error, 'Saving the favorite failed'));
   }
 
   return <FavoritesContext.Provider value={{ favorites, isFavorite, toggleFavorite }}>{children}</FavoritesContext.Provider>;

@@ -42,8 +42,10 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Your location is used to show florists and bouquets near you.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string/>
+	<string>Your location is used to show florists and bouquets near you.</string>
 	<key>RCTNewArchEnabled</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>

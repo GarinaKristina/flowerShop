@@ -12,6 +12,7 @@ import { buttonNames } from '../constants/buttonNames';
 import { pages } from '../constants/navigation';
 import { useAppNavigation } from '../hooks/useAppNavigation';
 import { mainLabels, placeholders } from '../constants/mainInfo';
+import { reportError } from '../utils/crashReporting';
 
 export function SignIn() {
   const navigation = useAppNavigation();
@@ -34,7 +35,7 @@ export function SignIn() {
 
       openHome(userProfile.role);
     } catch (error) {
-      console.error('Sign in error:', error);
+      reportError(error, 'Email sign-in failed');
 
       Alert.alert('Sign in error', error instanceof Error ? error.message : 'Something went wrong.');
     }
@@ -75,7 +76,7 @@ export function SignIn() {
         socialSignIn: true,
       });
     } catch (error) {
-      console.error('Google sign in error:', error);
+      reportError(error, 'Google sign-in failed');
 
       Alert.alert('Sign in error', 'Google sign-in failed. Please try again.');
     }

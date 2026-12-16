@@ -9,6 +9,7 @@ import { useCart } from '../context/CartContext';
 import { useAppNavRoute } from '../hooks/useAppNavRoute';
 import { getFlowerItem, getFlowerItemStats, getSeller, listReviews } from '../firebase/database';
 import { toBouquetDetails } from '../utils/bouquetDetails';
+import { reportError } from '../utils/crashReporting';
 import { ActionButton } from '../components/common/ActionButton';
 import { ImageCarousel } from '../components/details/ImageCarousel';
 import { BouquetSummary } from '../components/details/BouquetSummary';
@@ -46,7 +47,7 @@ function useBouquet(listingId?: string) {
           setBouquet(result);
         }
       })
-      .catch(console.error)
+      .catch(error => reportError(error, 'Loading the bouquet failed'))
       .finally(() => {
         if (!cancelled) {
           setLoading(false);

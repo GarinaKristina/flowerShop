@@ -16,6 +16,8 @@ import { useRegistrationDraft } from '../context/RegistrationDraftContext';
 import { getAuth, createUserWithEmailAndPassword } from '@react-native-firebase/auth';
 
 import { createUserProfile } from '../firebase/database';
+import { reportError } from '../utils/crashReporting';
+
 type SelectedRole = 'Buyer' | 'Seller' | null;
 
 type RoleSelectionRouteProp = RouteProp<RootStackParamList, typeof pages.RoleSelection>;
@@ -65,7 +67,7 @@ export function RoleSelection() {
         navigation.navigate(pages.SellerDashboard);
       }
     } catch (error) {
-      console.error('Registration error:', error);
+      reportError(error, 'Registration failed');
 
       const emailTaken = (error as { code?: string }).code === 'auth/email-already-in-use';
 

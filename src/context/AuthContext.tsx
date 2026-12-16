@@ -1,20 +1,10 @@
+import React, { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 
-import React, {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from 'react';
-
-import {
-  getAuth,
-  onAuthStateChanged,
-  type FirebaseAuthTypes,
-} from '@react-native-firebase/auth';
+import { getAuth, onAuthStateChanged, type FirebaseAuthTypes } from '@react-native-firebase/auth';
 
 import { UserProfile } from '../firebase/types';
 import { getUserProfile } from '../firebase/database';
+import { reportError, setCrashReportingUser } from '../utils/crashReporting';
 
 type AuthContextType = {
   user: FirebaseAuthTypes.User | null;
@@ -22,9 +12,7 @@ type AuthContextType = {
   loading: boolean;
 };
 
-const AuthContext = createContext<AuthContextType | undefined>(
-  undefined,
-);
+const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<FirebaseAuthTypes.User | null>(null);
@@ -34,13 +22,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(getAuth(), async firebaseUser => {
       setUser(firebaseUser);
+      setCrashReportingUser(firebaseUser?.uid ?? null);
 
       if (firebaseUser) {
         try {
           const profile = await getUserProfile(firebaseUser.uid);
           setUserProfile(profile);
         } catch (error) {
-          console.error('Error with user profile:', error);
+          reportError(error, 'Loading the user profile failed');
           setUserProfile(null);
         }
       } else {
@@ -53,11 +42,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return unsubscribe;
   }, []);
 
-  return (
-    <AuthContext.Provider value={{ user, userProfile, loading }}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={{ user, userProfile, loading }}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {
