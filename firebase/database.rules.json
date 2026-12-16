@@ -18,14 +18,14 @@
     },
 
     "sellers": {
-      ".read": "auth != null",
+      ".read": true,
       "$uid": {
         ".write": "auth != null && auth.uid === $uid"
       }
     },
 
     "flowerItems": {
-     ".read": true,
+      ".read": true,
       ".indexOn": ["sellerId"],
       "$itemId": {
         ".write": "auth != null && (data.exists() ? data.child('sellerId').val() === auth.uid : newData.child('sellerId').val() === auth.uid)"
@@ -33,12 +33,12 @@
     },
 
     "flowerItemStats": {
-     ".read": true
+      ".read": true
     },
 
     "reviews": {
       "$itemId": {
-        ".read": "auth != null",
+        ".read": true,
         "$reviewId": {
           ".write": "auth != null && !data.exists() && newData.child('authorId').val() === auth.uid"
         }
