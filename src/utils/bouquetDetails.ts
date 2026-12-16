@@ -57,6 +57,7 @@ export function toBouquetDetails(
       rating: seller?.stats?.rating ?? 0,
       reviewsCount: `(${seller?.stats?.reviewsCount ?? 0} reviews)`,
       tags: seller?.stats?.badges ?? [],
+      location: seller?.profile.location,
     },
     reviews: reviews.map(toReview),
   };

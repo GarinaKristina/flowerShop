@@ -9,10 +9,12 @@ import { BottomNavigation } from '../components/common/BottomNavigation';
 import { Search } from 'lucide-react-native';
 import { placeholders } from '../constants/mainInfo';
 import { useAppNavigation } from '../hooks/useAppNavigation';
+import { useAppNavRoute } from '../hooks/useAppNavRoute';
 import { pages } from '../constants/navigation';
 
 export function BuyerHome() {
   const navigation = useAppNavigation();
+  const { params } = useAppNavRoute<typeof pages.BuyerHome>();
   return (
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.screen}>
@@ -23,7 +25,7 @@ export function BuyerHome() {
 
         <ScrollableFilters />
         <FeaturedForYou />
-        <NearYou />
+        <NearYou filters={params?.filters} />
       </ScrollView>
 
       <BottomNavigation />

@@ -34,6 +34,10 @@ export type SellerBadge = { label: string; tone: 'primary' | 'accent' };
 export type SellerProfile = {
   shopName: string;
   city: string;
+  location?: {
+    latitude: number;
+    longitude: number;
+  };
 };
 
 export type SellerStats = {

@@ -14,6 +14,7 @@ import { ImageCarousel } from '../components/details/ImageCarousel';
 import { BouquetSummary } from '../components/details/BouquetSummary';
 import { DeliveryInfo } from '../components/details/DeliveryInfo';
 import { FloristCard } from '../components/details/FloristCard';
+import { FloristMap } from '../components/details/FloristMap';
 import { VerifiedReviews } from '../components/details/VerifiedReviews';
 
 async function loadBouquet(listingId?: string): Promise<BouquetDetails | null> {
@@ -106,6 +107,7 @@ export function Details() {
         </View>
 
         <FloristCard florist={bouquet.florist} />
+        <FloristMap location={bouquet.florist.location} floristName={bouquet.florist.name} />
         <VerifiedReviews reviews={bouquet.reviews} />
       </ScrollView>
 

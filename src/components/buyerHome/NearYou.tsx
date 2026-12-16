@@ -4,8 +4,13 @@ import { Funnel } from 'lucide-react-native';
 import { buyerHomeLabels } from '../../constants/mainInfo';
 import { ListingsGrid } from '../common/ListingsGrid';
 import { layoutStyles, Typography } from '../common/Typography';
+import type { BouquetFilters } from '../../hooks/useBouquetFilters';
 
-export function NearYou() {
+type NearYouProps = {
+  filters?: BouquetFilters;
+};
+
+export function NearYou({ filters }: NearYouProps) {
   return (
     <View style={styles.container}>
       <View style={layoutStyles.sectionHeader}>
@@ -17,7 +22,7 @@ export function NearYou() {
           </Typography>
         </Pressable>
       </View>
-      <ListingsGrid />
+      <ListingsGrid filters={filters} />
     </View>
   );
 }

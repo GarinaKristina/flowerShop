@@ -1,5 +1,8 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import { ListingItem } from '../constants/mainInfo';
+import { useAuth } from './AuthContext';
+import { getFlowerItem, getFlowerItemStats, listFavoriteIds, setFavorite } from '../firebase/database';
+import { toListingItem } from '../utils/listings';
 
 type FavoritesContextValue = {
   favorites: ListingItem[];
@@ -10,16 +13,45 @@ type FavoritesContextValue = {
 const FavoritesContext = createContext<FavoritesContextValue | null>(null);
 
 export function FavoritesProvider({ children }: { children: React.ReactNode }) {
+  const { user } = useAuth();
   const [favorites, setFavorites] = useState<ListingItem[]>([]);
+
+  useEffect(() => {
+    if (!user) {
+      setFavorites([]);
+      return;
+    }
+
+    let cancelled = false;
+
+    (async () => {
+      const ids = await listFavoriteIds(user.uid);
+
+      const items = await Promise.all(
+        ids.map(async id => {
+          const [item, stats] = await Promise.all([getFlowerItem(id), getFlowerItemStats(id)]);
+          return item ? toListingItem(item, stats) : null;
+        }),
+      );
+
+      if (!cancelled) {
+        setFavorites(items.filter((item): item is ListingItem => item !== null));
+      }
+    })().catch(console.error);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [user]);
 
   function isFavorite(id: string) {
     return favorites.some(item => item.id === id);
   }
 
   function toggleFavorite(listing: ListingItem) {
-    setFavorites(current =>
-      current.some(item => item.id === listing.id) ? current.filter(item => item.id !== listing.id) : [...current, listing],
-    );
+    const nowFavorite = !isFavorite(listing.id);
+    setFavorites(current => (nowFavorite ? [...current, listing] : current.filter(item => item.id !== listing.id)));
+    if (user) setFavorite(user.uid, listing.id, nowFavorite).catch(console.error);
   }
 
   return <FavoritesContext.Provider value={{ favorites, isFavorite, toggleFavorite }}>{children}</FavoritesContext.Provider>;
